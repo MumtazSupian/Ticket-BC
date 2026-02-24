@@ -68,4 +68,8 @@
             </table>
         </div>
     </div>
+
+    <div class="mt-3">
+        {{ $tickets->links() }}
+    </div>
 @endsection

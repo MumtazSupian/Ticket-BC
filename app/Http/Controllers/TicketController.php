@@ -10,7 +10,8 @@ class TicketController extends Controller
 {
     public function index()
     {
-        $tickets = Ticket::with('user')->latest()->get();
+        $tickets = Ticket::with('user')->latest()->paginate(10);
+        
         return view('tickets.index', compact('tickets'));
     }
 

@@ -2,10 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\SecurityLabController;
 
-Route::get('/', function () {
-    return redirect()->route('tickets.index');
-});
+Route::get('/', [TicketController::class, 'index']);
 
 Route::get('/api/status', function () {
     return response()->json([
@@ -16,3 +15,12 @@ Route::get('/api/status', function () {
 });
 
 Route::resource('tickets', TicketController::class);
+
+// Task: Security Lab Group dengan Middleware CSP
+// Lokasi File: routes/web.php
+Route::middleware(['security.headers'])->group(function () {
+    
+    // Route spesifik sesuai instruksi User
+    Route::get('/security-testing/vulnerable/search', [SecurityLabController::class, 'vulnerableSearch']);
+
+});
